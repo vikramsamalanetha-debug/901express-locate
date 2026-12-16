@@ -83,6 +83,7 @@
   var NTFY_TOPIC = '901express-dispatch-rlbnasvo';
   var PHONE_E164 = '+19012446318';
   var PHONE_TXT  = '(901) 244-6318';
+  var SMS_E164   = '+19014906954'; // text-message backup goes here
   var PHONE_HTML = "<a href='tel:" + PHONE_E164 + "'>" + PHONE_TXT + "</a>";
   var TAGS = 'round_pushpin,rotating_light';
   var btn = document.getElementById('shareBtn');
@@ -168,7 +169,7 @@
     // Text-message backup: opens the customer's texting app with the location already filled in.
     var smsBody = 'Tow request' + (custName ? ' from ' + custName : '') + ' - my location: ' + mapLink +
                   ' (GPS ' + lat + ', ' + lon + ', ~' + acc + 'm)';
-    smsBtn.href = 'sms:' + PHONE_E164 + '?&body=' + encodeURIComponent(smsBody);
+    smsBtn.href = 'sms:' + SMS_E164 + '?&body=' + encodeURIComponent(smsBody);
 
     setStatus('wait', 'Sending your location…');
     sendAlert(title, body, mapLink).then(function(){
